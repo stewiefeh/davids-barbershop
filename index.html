@@ -12,8 +12,11 @@
 {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"00:00","closes":"00:00"}]}
 </script>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%23111110"/><rect x="12" y="4" width="8" height="24" rx="4" fill="%23F4F3EF"/><rect x="12" y="8" width="8" height="4" fill="%23D6453E"/><rect x="12" y="16" width="8" height="4" fill="%232743D6"/></svg>'>
+<link rel="preload" as="image" href="img/storefront.jpg">
 <link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F4F3EF;
@@ -40,17 +43,25 @@ img{display:block;max-width:100%}
 .wrap{max-width:1280px;margin:0 auto;padding:0 clamp(20px,4vw,56px)}
 .display{font-family:'Clash Display',sans-serif;font-weight:600;letter-spacing:-.02em;line-height:.96}
 h2.display{font-size:clamp(38px,5vw,70px)}
+.serif{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;letter-spacing:-.01em}
 .label{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 .label b{color:var(--blue)}
 
-/* loader */
-#loader{display:none;position:fixed;inset:0;z-index:200;background:var(--ink);color:var(--paper);align-items:center;justify-content:center;flex-direction:column;gap:26px;transition:opacity .5s ease,visibility .5s}
-#loader .bar{width:min(300px,60vw);height:14px;border-radius:99px;overflow:hidden;position:relative;background:#1d1d1b}
-#loader .bar i{position:absolute;inset:-100% 0;background:repeating-linear-gradient(-45deg,var(--red) 0 12px,var(--paper) 12px 24px,var(--blue) 24px 36px,var(--paper) 36px 48px);animation:roll 1.4s linear infinite}
-@keyframes roll{to{transform:translateY(50%)}}
-#loader .word{font-family:'Clash Display';font-weight:500;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#8a877e}
-html.js #loader{display:flex}
-html.js.ready #loader{opacity:0;visibility:hidden}
+/* loader: the shop shutter */
+#loader{display:none;position:fixed;inset:0;z-index:200}
+html.js #loader{display:block}
+#loader .slat{position:absolute;left:0;right:0;height:12.5%;background:var(--ink);will-change:transform}
+#loader .slat:nth-child(odd){background:#131312}
+#loader .core{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:var(--paper);z-index:2}
+#loader .count{font-family:'Clash Display';font-weight:600;font-size:clamp(64px,10vw,120px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+#loader .count small{font-size:.35em;color:#8a877e;font-weight:500}
+#loader .bar{width:min(280px,56vw);height:12px;border-radius:99px;overflow:hidden;position:relative;background:#1d1d1b}
+#loader .bar i{position:absolute;left:0;top:0;bottom:0;width:0%;background:repeating-linear-gradient(-45deg,var(--red) 0 10px,var(--paper) 10px 20px,var(--blue) 20px 30px,var(--paper) 30px 40px)}
+#loader .word{font-family:'Clash Display';font-weight:500;font-size:12.5px;letter-spacing:.32em;text-transform:uppercase;color:#8a877e}
+#loader.done{pointer-events:none}
+#loader.done .core{opacity:0;transition:opacity .3s ease}
+#loader.gone{display:none}
+@media(prefers-reduced-motion:reduce){#loader{display:none!important}}
 
 /* pole progress rail */
 .pole{position:fixed;right:16px;top:50%;transform:translateY(-50%);height:170px;width:13px;border-radius:99px;overflow:hidden;border:1.5px solid var(--ink);z-index:70;background:var(--paper)}
@@ -72,14 +83,13 @@ html.js.ready #loader{opacity:0;visibility:hidden}
 .top .call:hover{background:var(--blue);transform:translateY(-1px)}
 @media(max-width:820px){.top nav{display:none}}
 
-/* pill */
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff}
 .pill .dot{width:8px;height:8px;border-radius:50%;background:#1FA45C}
 .pill.closed .dot{background:#D5453E}
 
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 0}
-.hero h1{font-size:clamp(58px,10.5vw,168px);margin:26px 0 0;overflow:hidden}
+.hero h1{font-size:clamp(58px,10.5vw,168px);margin:26px 0 0}
 .hero h1 .line{display:block;overflow:hidden}
 .hero h1 .line i{display:inline-block;font-style:normal;transform:translateY(108%);transition:transform 1s cubic-bezier(.16,.84,.28,1)}
 html.ready .hero h1 .line i{transform:none}
@@ -100,17 +110,17 @@ html.ready .hero .figure{opacity:1;transform:none}
 .hero .figure figcaption{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:500;color:#fff;background:rgba(17,17,16,.65);padding:6px 11px;border-radius:8px;backdrop-filter:blur(4px)}
 .hero .figure .pin{position:absolute;top:14px;left:14px;background:#fff;padding:8px 14px;border-radius:99px;font-size:12.5px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.25)}
 
-/* ticker */
 .ticker{border-block:1.5px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;padding:14px 0;margin-top:clamp(48px,7vw,90px)}
 .ticker .track{display:flex;white-space:nowrap;animation:slide 32s linear infinite;width:max-content;will-change:transform}
 .ticker span{font-family:'Clash Display';font-weight:500;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:0 30px;display:flex;align-items:center;gap:30px}
 .ticker span::after{content:"";width:9px;height:9px;border-radius:50%;background:var(--red);display:inline-block}
 @keyframes slide{to{transform:translateX(-50%)}}
 
-/* section head */
 section{padding:clamp(70px,9vw,140px) 0}
 .shead{margin-bottom:clamp(38px,5vw,66px)}
 .shead .label{display:block;margin-bottom:14px}
+.shead h2 .word{display:inline-block;overflow:hidden;vertical-align:top}
+.shead h2 .word i{display:inline-block;font-style:normal}
 
 /* story */
 .story{position:relative}
@@ -125,7 +135,7 @@ section{padding:clamp(70px,9vw,140px) 0}
 .story .frames figure:last-child{margin-bottom:0}
 .story .frames img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s ease;will-change:transform;transform:scale(1.12)}
 .story .frames figure:hover img{filter:grayscale(0)}
-.story .frames figcaption{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:500;color:#fff;background:rgba(17,17,16,.65);padding:6px 11px;border-radius:8px;backdrop-filter:blur(4px)}
+.story .frames figcaption{position:absolute;left:14px;bottom:14px;font-size:12px;font-weight:500;color:#fff;background:rgba(17,17,16,.65);padding:6px 11px;border-radius:8px;backdrop-filter:blur(4px);display:block}
 .story .frames .rvimg{clip-path:inset(6% 6% 6% 6% round 18px);transition:clip-path 1s cubic-bezier(.16,.84,.28,1)}
 .story .frames .rvimg.in{clip-path:inset(0 0 0 0 round 18px)}
 @media(max-width:900px){
@@ -134,9 +144,7 @@ section{padding:clamp(70px,9vw,140px) 0}
   .story .beat{position:static;opacity:1;transform:none;margin-bottom:8px;padding:10px 0}
   .story .beat .idx,.story .beat h3,.story .beat p{display:none}
   .story .frames figure{aspect-ratio:4/3.6}
-  .story .frames figcaption{display:block}
 }
-.story .frames figcaption{display:none}
 @media(min-width:901px){.story .frames figcaption{display:block}}
 
 /* after the chair */
@@ -144,7 +152,7 @@ section{padding:clamp(70px,9vw,140px) 0}
 .after figure{border-radius:18px;overflow:hidden;margin:0}
 .after .tall{aspect-ratio:4/4.7}
 .after .short{aspect-ratio:4/3.1}
-.after img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s ease,transform .7s ease}
+.after img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s ease,transform .7s ease;will-change:transform}
 .after figure:hover img{filter:grayscale(0);transform:scale(1.03)}
 .after figcaption{font-size:13px;color:var(--muted);padding:10px 2px 0}
 .after .quote{grid-column:1/-1;font-family:'Clash Display';font-weight:500;font-size:clamp(24px,3vw,42px);letter-spacing:-.01em;line-height:1.12;max-width:24em;margin-top:clamp(28px,4vw,48px)}
@@ -193,13 +201,23 @@ section{padding:clamp(70px,9vw,140px) 0}
 .visit .addr .btn{font-size:14px;padding:11px 20px}
 @media(max-width:900px){.visit .grid{grid-template-columns:1fr}}
 
-/* footer */
-footer{border-top:1.5px solid var(--ink);padding:clamp(52px,8vw,100px) 0 36px}
-footer .big{font-family:'Clash Display';font-weight:600;font-size:clamp(46px,8.5vw,132px);letter-spacing:-.03em;line-height:.95}
-footer .big a{color:var(--blue);text-decoration:none;transition:opacity .2s}
-footer .big a:hover{opacity:.72}
-footer .meta{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(38px,5vw,64px);padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
-footer .meta a{color:var(--muted)}
+/* footer: the shop at closing time */
+footer{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
+.fticker{border-bottom:1px solid rgba(244,243,239,.18);overflow:hidden;padding:13px 0}
+.fticker .track{display:flex;white-space:nowrap;animation:slide 38s linear infinite reverse;width:max-content}
+.fticker span{font-family:'Clash Display';font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:0 26px;display:flex;align-items:center;gap:26px;color:#B9B6AE}
+.fticker span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}
+.fwrap{position:relative;z-index:2;padding:clamp(60px,9vw,120px) 0 40px}
+footer .bigline{font-size:clamp(52px,9.5vw,150px);line-height:.98;letter-spacing:-.015em}
+footer .bigline .row{display:block;overflow:hidden}
+footer .bigline .row i{display:inline-block;font-style:italic}
+footer .ftphone{display:inline-block;margin-top:clamp(20px,3vw,36px);font-family:'Clash Display';font-weight:600;font-size:clamp(34px,6vw,96px);letter-spacing:-.02em;color:var(--blue);text-decoration:none;transition:color .25s,transform .3s cubic-bezier(.16,.84,.28,1)}
+footer .ftphone:hover{color:var(--paper);transform:translateX(10px)}
+footer .fmeta{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(44px,6vw,80px);padding-top:22px;border-top:1px solid rgba(244,243,239,.18);font-size:12.5px;color:#8a877e;position:relative;z-index:2}
+footer .fmeta a{color:#8a877e}
+.fpole{position:absolute;right:clamp(-20px,2vw,60px);bottom:-40px;width:clamp(60px,8vw,120px);height:clamp(180px,26vw,340px);border-radius:99px;overflow:hidden;opacity:.5;z-index:1}
+.fpole i{position:absolute;left:-40%;right:-40%;top:-200%;bottom:-200%;background:repeating-linear-gradient(-45deg,var(--red) 0 34px,var(--paper) 34px 68px,var(--blue) 68px 102px,var(--paper) 102px 136px);animation:poleroll 5s linear infinite}
+@media(max-width:700px){.fpole{display:none}}
 
 /* reveals */
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .75s ease,transform .75s cubic-bezier(.16,.84,.28,1);will-change:transform}
@@ -211,8 +229,19 @@ footer .meta a{color:var(--muted)}
 <body>
 
 <div id="loader" aria-hidden="true">
-  <div class="bar"><i></i></div>
-  <div class="word">194 Court St</div>
+  <div class="slat" style="top:0%"></div>
+  <div class="slat" style="top:12.5%"></div>
+  <div class="slat" style="top:25%"></div>
+  <div class="slat" style="top:37.5%"></div>
+  <div class="slat" style="top:50%"></div>
+  <div class="slat" style="top:62.5%"></div>
+  <div class="slat" style="top:75%"></div>
+  <div class="slat" style="top:87.5%"></div>
+  <div class="core">
+    <div class="count"><span id="pct">0</span><small>%</small></div>
+    <div class="bar"><i id="pctbar"></i></div>
+    <div class="word">David's Barbershop · 194 Court St</div>
+  </div>
 </div>
 
 <div class="pole" aria-hidden="true"><i></i><b id="poleknob"></b></div>
@@ -322,7 +351,7 @@ footer .meta a{color:var(--muted)}
         <div class="row-item" data-img="img/child.jpg"><span class="name">Kids' cut</span><span class="note">their specialty</span></div>
         <div class="row-item" data-img="img/shave.jpg"><span class="name">Straight-razor shave</span><span class="note">a 20-year habit for some</span></div>
         <div class="row-item" data-img="img/cutting.jpg"><span class="name">Beard trim</span><span class="note"></span></div>
-        <div class="row-item" data-img="img/barbers-working.jpg"><span class="name">Women's cut</span><span class="note">walk-ins first</span></div>
+        <div class="row-item" data-img="img/womens.jpg"><span class="name">Women's cut</span><span class="note">walk-ins first</span></div>
       </div>
       <p class="rv" style="margin-top:26px;color:var(--muted);font-size:15px;max-width:34em">Prices are posted inside the shop and have stayed neighborhood-fair. Ask when you walk in, or call ahead.</p>
     </div>
@@ -391,13 +420,21 @@ footer .meta a{color:var(--muted)}
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <div class="big rv">See you on<br>Court Street.<br><a href="tel:+17186433930">(718) 643-3930</a></div>
-    <div class="meta">
+<footer id="end">
+  <div class="fticker" aria-hidden="true"><div class="track">
+    <span>Walk-ins first</span><span>Closed Saturdays</span><span>Est. Cobble Hill</span><span>Kids welcome</span><span>Soccer on the TV</span><span>(718) 643-3930</span><span>Walk-ins first</span><span>Closed Saturdays</span><span>Est. Cobble Hill</span><span>Kids welcome</span><span>Soccer on the TV</span><span>(718) 643-3930</span>
+  </div></div>
+  <div class="fpole" aria-hidden="true"><i></i></div>
+  <div class="fwrap wrap">
+    <div class="bigline serif" id="ftline">
+      <span class="row"><i>See you on</i></span>
+      <span class="row"><i>Court Street.</i></span>
+    </div>
+    <a class="ftphone" href="tel:+17186433930">(718) 643-3930</a>
+    <div class="fmeta">
       <span>David's Barbershop · 194 Court St, Brooklyn, NY 11201</span>
       <span>Open 8 to 7 weekdays and Sunday, till 6 Friday, closed Saturdays</span>
-      <span>Photographs: Google Maps contributors to David's Barbershop</span>
+      <span>Photos: Google Maps contributors; women's cut preview is a licensed stock stand-in</span>
       <span>Sample site drafted by Fo for stewiefeh Studios — not the shop's own website</span>
     </div>
   </div>
@@ -405,54 +442,122 @@ footer .meta a{color:var(--muted)}
 
 <div class="floating" id="floating" aria-hidden="true"><img src="img/cutting.jpg" alt=""></div>
 
-<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js" defer></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/split-type"></script>
+<script src="https://unpkg.com/lenis@1.1.20/dist/lenis.min.js"></script>
 <script>
 (function(){
   var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasGSAP=typeof window.gsap!=="undefined"&&!reduced;
+  if(hasGSAP&&window.ScrollTrigger)gsap.registerPlugin(ScrollTrigger);
 
-  /* smooth scroll */
-  var lenis=null;
-  function onScroll(y){
-    pole(y);
-    nav(y);
-    parallax(y);
+  /* ---------- loader ---------- */
+  var loader=document.getElementById("loader");
+  var pctEl=document.getElementById("pct"),bar=document.getElementById("pctbar");
+  var pageLoaded=false;
+  window.addEventListener("load",function(){pageLoaded=true});
+  var t0=null,DUR=1100;
+  function tick(ts){
+    if(!t0)t0=ts;
+    var p=Math.min(.92,(ts-t0)/DUR*.92);
+    var target=pageLoaded?100:Math.round(p*100);
+    pctEl.textContent=target;bar.style.width=target+"%";
+    if(target<100){requestAnimationFrame(tick)}
+    else{setTimeout(exit,150)}
   }
-  function initLenis(){
-    if(reduced||!window.Lenis)return;
-    lenis=new Lenis({lerp:0.09,wheelMultiplier:1});
-    lenis.on("scroll",function(e){onScroll(e.scroll)});
-    function raf(t){lenis.raf(t);requestAnimationFrame(raf)}
-    requestAnimationFrame(raf);
+  function exit(){
+    if(!hasGSAP){finish();return}
+    var slats=loader.querySelectorAll(".slat");
+    gsap.timeline({onComplete:finish})
+      .to(loader.querySelector(".core"),{opacity:0,duration:.25})
+      .to(slats,{yPercent:-101,duration:.85,ease:"power4.inOut",stagger:.055},"-=.05");
   }
+  function finish(){
+    loader.classList.add("gone");
+    document.documentElement.classList.add("ready");
+    start();
+  }
+  if(reduced){loader.classList.add("gone");document.documentElement.classList.add("ready");start()}
+  else{requestAnimationFrame(tick);setTimeout(function(){pageLoaded=true},3200)}
 
-  /* pole progress */
+  /* ---------- smooth scroll ---------- */
+  var lenis=null,lastY=0;
+  var top=document.getElementById("top");
   var knob=document.getElementById("poleknob"),poleEl=document.querySelector(".pole");
-  var track=170-18;
-  function pole(y){
-    if(!poleEl)return;
+  var track=170-18,heroImg=document.getElementById("heroimg");
+  function onScroll(y){
     var max=document.documentElement.scrollHeight-window.innerHeight;
     var p=max>0?Math.min(1,Math.max(0,y/max)):0;
-    knob.style.transform="translate(-50%,"+(p*track-9)+"px)";
-  }
-  window.addEventListener("scroll",function(){if(!lenis)onScroll(window.scrollY)},{passive:true});
-
-  /* nav hide on scroll down */
-  var top=document.getElementById("top"),lastY=0;
-  function nav(y){
+    if(knob)knob.style.transform="translate(-50%,"+(p*track-9)+"px)";
     if(y>140&&y>lastY+4)top.classList.add("hidden");
     else if(y<lastY-4||y<140)top.classList.remove("hidden");
     lastY=y;
+    if(!hasGSAP&&heroImg&&!reduced){
+      var v=Math.min(y,window.innerHeight*1.3);
+      heroImg.style.transform="translate3d(0,"+(v*0.1)+"px,0) scale(1.14)";
+    }
+  }
+  function start(){
+    if(reduced)return;
+    if(window.Lenis){
+      lenis=new Lenis({lerp:0.09});
+      if(hasGSAP&&window.ScrollTrigger){lenis.on("scroll",ScrollTrigger.update)}
+      lenis.on("scroll",function(e){onScroll(e.scroll)});
+      function raf(t){lenis.raf(t);requestAnimationFrame(raf)}
+      requestAnimationFrame(raf);
+    }else{
+      window.addEventListener("scroll",function(){onScroll(window.scrollY)},{passive:true});
+    }
+    onScroll(window.scrollY);
+    initMotion();
   }
 
-  /* hero parallax */
-  var heroImg=document.getElementById("heroimg");
-  function parallax(y){
-    if(reduced||!heroImg)return;
-    var v=Math.min(y,window.innerHeight);
-    if(v<window.innerHeight*1.3)heroImg.style.transform="translate3d(0,"+(v*0.1)+"px,0) scale(1.14)";
+  /* ---------- gsap motion ---------- */
+  function initMotion(){
+    if(!hasGSAP)return;
+    if(window.SplitType){
+      document.querySelectorAll(".shead h2").forEach(function(h){
+        if(h.closest(".rv")&&!h.closest(".rv").classList.contains("in")){}
+        var split=new SplitType(h,{types:"words"});
+        split.words.forEach(function(w){
+          var wrap=document.createElement("span");wrap.className="word";
+          w.parentNode.insertBefore(wrap,w);wrap.appendChild(w);
+          var inner=document.createElement("i");while(w.firstChild)inner.appendChild(w.firstChild);wrap.appendChild(inner);
+        });
+      });
+      document.querySelectorAll(".shead .word i").forEach(function(inner){inner.style.transform="translateY(110%)"});
+      ScrollTrigger.batch(".shead .word i",{
+        start:"top 88%",
+        onEnter:function(els){gsap.to(els,{y:0,yPercent:-110,duration:.8,ease:"power4.out",stagger:.04,overwrite:true})},
+        once:true
+      });
+      gsap.set(".shead .word i",{yPercent:110});
+      document.querySelectorAll(".shead .word i").forEach(function(inner){inner.style.transform=""});
+    }
+    /* scrub parallax */
+    gsap.utils.toArray(".story .frames img").forEach(function(img){
+      gsap.fromTo(img,{yPercent:-6},{yPercent:6,ease:"none",
+        scrollTrigger:{trigger:img.closest("figure"),start:"top bottom",end:"bottom top",scrub:true}});
+    });
+    gsap.utils.toArray(".after figure img").forEach(function(img){
+      gsap.fromTo(img,{yPercent:-5},{yPercent:5,ease:"none",
+        scrollTrigger:{trigger:img.closest("figure"),start:"top bottom",end:"bottom top",scrub:true}});
+    });
+    if(heroImg){
+      gsap.fromTo(heroImg,{yPercent:0},{yPercent:10,ease:"none",
+        scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
+    }
+    /* footer line rise */
+    var rows=document.querySelectorAll("#ftline .row i");
+    if(rows.length){
+      gsap.set(rows,{yPercent:105});
+      ScrollTrigger.create({trigger:"#end",start:"top 75%",once:true,
+        onEnter:function(){gsap.to(rows,{yPercent:0,duration:1,ease:"power4.out",stagger:.12})}});
+    }
   }
 
-  /* reveals */
+  /* ---------- reveals ---------- */
   if("IntersectionObserver" in window){
     var io=new IntersectionObserver(function(es){
       es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
@@ -462,7 +567,7 @@ footer .meta a{color:var(--muted)}
     document.querySelectorAll(".rv,.rvimg").forEach(function(el){el.classList.add("in")});
   }
 
-  /* story beats crossfade */
+  /* ---------- story beats ---------- */
   var beats=document.querySelectorAll(".story .beat");
   var frames=document.querySelectorAll(".story .frames figure");
   if("IntersectionObserver" in window&&window.innerWidth>900){
@@ -480,16 +585,16 @@ footer .meta a{color:var(--muted)}
     beats.forEach(function(b){b.classList.add("active")});
   }
 
-  /* counters */
+  /* ---------- counters ---------- */
   var cio=new IntersectionObserver(function(es){
     es.forEach(function(e){
       if(!e.isIntersecting)return;
       cio.unobserve(e.target);
       var el=e.target,end=parseFloat(el.getAttribute("data-count")),dec=parseInt(el.getAttribute("data-decimals")||"0",10),suf=el.getAttribute("data-suffix")||"";
-      var t0=null,dur=reduced?1:1400;
+      var t1=null,dur=reduced?1:1400;
       function step(ts){
-        if(!t0)t0=ts;
-        var p=Math.min(1,(ts-t0)/dur);p=1-Math.pow(1-p,3);
+        if(!t1)t1=ts;
+        var p=Math.min(1,(ts-t1)/dur);p=1-Math.pow(1-p,3);
         el.textContent=(end*p).toFixed(dec)+suf;
         if(p<1)requestAnimationFrame(step);
       }
@@ -498,7 +603,7 @@ footer .meta a{color:var(--muted)}
   },{threshold:.6});
   document.querySelectorAll("[data-count]").forEach(function(el){cio.observe(el)});
 
-  /* floating service preview */
+  /* ---------- floating service preview ---------- */
   var fl=document.getElementById("floating"),fimg=fl.querySelector("img");
   document.querySelectorAll(".row-item").forEach(function(row){
     row.addEventListener("mouseenter",function(){fimg.src=row.getAttribute("data-img");fl.classList.add("on")});
@@ -509,7 +614,7 @@ footer .meta a{color:var(--muted)}
     fl.style.top=(e.clientY-140)+"px";
   });
 
-  /* hours + status */
+  /* ---------- hours + status ---------- */
   var HOURS={0:[8,19],1:[8,19],2:[8,19],3:[8,19],4:[8,19],5:[8,18],6:null};
   var names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   function fmt(h){var ap=h<12?"AM":"PM";var hh=h%12||12;return hh+" "+ap}
@@ -534,20 +639,6 @@ footer .meta a{color:var(--muted)}
     if(tr)tr.classList.add("today");
   }
   paint();setInterval(paint,60000);
-
-  /* loader + start */
-  function ready(){
-    document.documentElement.classList.add("ready");
-    initLenis();
-    if(lenis)onScroll(window.scrollY);else onScroll(window.scrollY);
-  }
-  if(reduced){ready()}
-  else{
-    var done=false;
-    function go(){if(!done){done=true;setTimeout(ready,650)}}
-    if(document.readyState==="complete")go();else window.addEventListener("load",go);
-    setTimeout(go,1400);
-  }
 })();
 </script>
 </body>
