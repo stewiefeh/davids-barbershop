@@ -4,27 +4,23 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>David's Barbershop — 194 Court St, Cobble Hill, Brooklyn</title>
-<meta name="description" content="David's Barbershop, 194 Court Street, Cobble Hill, Brooklyn. Cuts for men, kids and women, beard trims and straight-razor shaves. Walk-ins welcome, open seven services a week except Saturday. 4.9 stars from 462 Google reviews.">
+<meta name="description" content="David's Barbershop, 194 Court Street, Cobble Hill, Brooklyn. Cuts for men, kids and women, beard trims and straight-razor shaves. Walk-ins first, closed Saturdays. 4.9 stars from 462 Google reviews.">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"BarberShop","name":"David's Barbershop","telephone":"+17186433930","address":{"@type":"PostalAddress","streetAddress":"194 Court St","addressLocality":"Brooklyn","addressRegion":"NY","postalCode":"11201","addressCountry":"US"},"geo":{"@type":"GeoCoordinates","latitude":40.6872392,"longitude":-73.993703},"aggregateRating":{"@type":"AggregateRating","ratingValue":"4.9","reviewCount":"462"},"openingHoursSpecification":[
 {"@type":"OpeningHoursSpecification","dayOfWeek":["Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"08:00","closes":"19:00"},
 {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"08:00","closes":"18:00"},
 {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"00:00","closes":"00:00"}]}
 </script>
-<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%233E1E15"/><rect x="14" y="4" width="4" height="24" fill="url(%23p)"/><defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="32"><stop offset="0" stop-color="%23C43A34"/><stop offset=".33" stop-color="%23C43A34"/><stop offset=".33" stop-color="%23FBF8F2"/><stop offset=".66" stop-color="%23FBF8F2"/><stop offset=".66" stop-color="%232B4E9B"/></linearGradient></defs></svg>'>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%23101010"/><circle cx="16" cy="16" r="7" fill="%232743D6"/></svg>'>
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=clash-display@500,600&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#FBF8F2;
-  --ink:#231510;
-  --walnut:#5A2C20;
-  --walnut-deep:#3E1E15;
-  --red:#C43A34;
-  --navy:#2B4E9B;
-  --muted:#6E6259;
-  --line:#E5DCD0;
+  --paper:#F4F3EF;
+  --ink:#111110;
+  --blue:#2743D6;
+  --muted:#6B6961;
+  --line:#DCDAD3;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
@@ -32,153 +28,146 @@ html{scroll-behavior:smooth}
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
-body{
-  background:var(--paper);color:var(--ink);
-  font-family:'Archivo',sans-serif;font-size:17px;line-height:1.65;
-  -webkit-font-smoothing:antialiased;
-}
-::selection{background:var(--red);color:#fff}
-h1,h2,.display{font-family:'Anton',sans-serif;font-weight:400;text-transform:uppercase;letter-spacing:.01em;line-height:.98}
+body{background:var(--paper);color:var(--ink);font-family:'Satoshi',sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+::selection{background:var(--blue);color:#fff}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid var(--navy);outline-offset:3px;border-radius:2px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
 img{display:block;max-width:100%}
-.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(20px,4vw,48px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,52px)}
+.display{font-family:'Clash Display',sans-serif;font-weight:600;letter-spacing:-.02em;line-height:.96}
+h2.display{font-size:clamp(38px,5.2vw,72px)}
+.label{font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.label b{color:var(--blue)}
 
-/* ---------- pole stripe ---------- */
-.pole{height:14px;background:repeating-linear-gradient(-45deg,var(--red) 0 22px,#F6F1E7 22px 44px,var(--navy) 44px 66px,#F6F1E7 66px 88px);background-size:124px 100%;animation:pole 5.5s linear infinite;border-block:2px solid var(--walnut-deep)}
-@keyframes pole{to{background-position:124px 0}}
-
-/* ---------- top ---------- */
-.top{position:sticky;top:0;z-index:50;background:rgba(251,248,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:20px;min-height:66px}
-.top .wordmark{font-family:'Anton';font-size:19px;letter-spacing:.02em;text-transform:uppercase;white-space:nowrap}
-.top .wordmark span{color:var(--red)}
-.top nav{margin-left:auto;display:flex;gap:26px;font-size:14.5px;font-weight:500}
-.top nav a{text-decoration:none;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .2s}
-.top nav a:hover{border-color:var(--red)}
-.top .call{font-weight:700;text-decoration:none;white-space:nowrap;padding:8px 16px;background:var(--ink);color:var(--paper);border-radius:99px;transition:background .2s}
-.top .call:hover{background:var(--red)}
+/* nav */
+.top{position:sticky;top:0;z-index:60;background:rgba(244,243,239,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;min-height:64px;gap:28px}
+.top .wordmark{font-family:'Clash Display';font-weight:600;font-size:17px;letter-spacing:-.01em}
+.top .wordmark i{font-style:normal;color:var(--blue)}
+.top nav{margin-left:auto;display:flex;gap:26px;font-size:14px;font-weight:500}
+.top nav a{text-decoration:none;opacity:.75;transition:opacity .2s}
+.top nav a:hover{opacity:1}
+.top .call{font-weight:700;font-size:14px;text-decoration:none;background:var(--ink);color:var(--paper);padding:9px 18px;border-radius:99px;transition:background .2s}
+.top .call:hover{background:var(--blue)}
 @media(max-width:820px){.top nav{display:none}}
 
-.pill{display:inline-flex;align-items:center;gap:9px;font-size:13.5px;font-weight:600;padding:7px 14px;border-radius:99px;border:1.5px solid var(--line);background:#fff}
-.pill .dot{width:9px;height:9px;border-radius:50%;background:#2FA05C}
-.pill.closed .dot{background:var(--red)}
+/* status pill */
+.pill{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:#fff}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:#1FA45C}
+.pill.closed .dot{background:#D5453E}
 
-/* ---------- hero ---------- */
-.hero{padding:clamp(48px,8vw,110px) 0 clamp(40px,6vw,84px)}
-.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:end}
-.hero h1{font-size:clamp(46px,6vw,92px);margin:22px 0 26px}
-.hero h1 .row{display:block;white-space:nowrap}
-@media(max-width:560px){.hero h1 .row{white-space:normal}}
-.hero h1 .l{display:inline-block;overflow:hidden;vertical-align:bottom}
-.hero h1 .l i{display:inline-block;font-style:normal;transform:translateY(110%);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+/* hero */
+.hero{min-height:calc(100svh - 64px);display:flex;flex-direction:column;justify-content:center;padding:clamp(40px,6vw,80px) 0 0}
+.hero h1{font-size:clamp(56px,10.5vw,164px);margin:26px 0 0}
+.hero h1 .line{display:block;overflow:hidden}
+.hero h1 .line i{display:inline-block;font-style:normal;transform:translateY(105%);animation:rise .8s cubic-bezier(.16,.84,.28,1) forwards}
 @keyframes rise{to{transform:none}}
-.hero .sub{max-width:34em;font-size:18px;color:#4A3C33}
-.hero .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
-.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15.5px;padding:14px 26px;border-radius:99px;transition:transform .18s,background .2s,color .2s}
+.hero .row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(20px,4vw,56px);margin-top:clamp(28px,4vw,48px)}
+.hero .sub{max-width:30em;font-size:17.5px;color:#3F3D37}
+.hero .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:15px;padding:13px 24px;border-radius:99px;transition:transform .18s,background .2s,color .2s,border-color .2s}
 .btn:hover{transform:translateY(-2px)}
-.btn.red{background:var(--red);color:#fff}
-.btn.red:hover{background:var(--walnut-deep)}
-.btn.ghost{border:2px solid var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--paper)}
-.hero .figure{position:relative;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(62,30,21,.45);aspect-ratio:4/3.1}
-.hero .figure img{width:100%;height:100%;object-fit:cover;animation:unveil 1s .15s cubic-bezier(.2,.7,.2,1) both}
-@keyframes unveil{from{clip-path:inset(0 0 100% 0);transform:scale(1.06)}to{clip-path:inset(0 0 0 0);transform:none}}
-.hero .figure figcaption{position:absolute;left:14px;bottom:12px;font-size:12px;color:#fff;background:rgba(35,21,16,.65);padding:5px 10px;border-radius:6px;backdrop-filter:blur(4px)}
-.hero .figure .pin{position:absolute;top:16px;left:16px;background:#fff;padding:8px 14px;border-radius:99px;font-size:13px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.18)}
-@media(max-width:900px){.hero .wrap{grid-template-columns:1fr}.hero .figure{order:-1}}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:var(--blue)}
+.btn.line{border:1.5px solid var(--ink)}
+.btn.line:hover{background:var(--ink);color:var(--paper)}
+.hero .figure{flex:1 1 420px;max-width:560px;border-radius:16px;overflow:hidden;aspect-ratio:4/3;position:relative}
+.hero .figure img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s ease}
+.hero .figure:hover img{filter:grayscale(0)}
+.hero .figure figcaption{position:absolute;left:12px;bottom:12px;font-size:12px;font-weight:500;color:#fff;background:rgba(17,17,16,.65);padding:6px 11px;border-radius:8px;backdrop-filter:blur(4px)}
+.hero .figure .pin{position:absolute;top:14px;left:14px;background:#fff;padding:8px 14px;border-radius:99px;font-size:12.5px;font-weight:700;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 
-/* ---------- sections ---------- */
-section{padding:clamp(56px,8vw,110px) 0}
-.kicker{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red);margin-bottom:14px}
-h2{font-size:clamp(34px,4.6vw,62px);margin-bottom:18px}
-.lede{font-size:18px;color:#4A3C33;max-width:36em}
+/* ticker */
+.ticker{border-block:1px solid var(--ink);background:var(--ink);color:var(--paper);overflow:hidden;padding:13px 0;margin-top:clamp(48px,7vw,90px)}
+.ticker .track{display:flex;gap:0;white-space:nowrap;animation:slide 28s linear infinite;width:max-content}
+.ticker span{font-family:'Clash Display';font-weight:500;font-size:15px;letter-spacing:.08em;text-transform:uppercase;padding:0 28px;display:flex;align-items:center;gap:28px}
+.ticker span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--blue);display:inline-block}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* sections */
+section{padding:clamp(64px,9vw,130px) 0}
+.head{display:grid;grid-template-columns:auto 1fr;gap:20px 40px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
+.head p{max-width:32em;color:#3F3D37;font-size:17px}
+@media(max-width:760px){.head{grid-template-columns:1fr}}
 
 /* story */
-.story .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,60px);align-items:center;margin-top:44px}
-.story .stack{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
-.story .stack img{border-radius:12px;width:100%;height:100%;object-fit:cover;aspect-ratio:3/3.6}
-.story .stack img:first-child{aspect-ratio:3/7.5;grid-row:span 2}
-.story .stack img:nth-child(2){align-self:end}
-.story p+p{margin-top:1em}
-@media(max-width:900px){.story .grid{grid-template-columns:1fr}}
+.story .quote{font-family:'Clash Display';font-weight:500;font-size:clamp(26px,3.4vw,46px);letter-spacing:-.01em;line-height:1.12;max-width:20em}
+.story .quote em{font-style:normal;color:var(--blue)}
+.story .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);margin-top:clamp(40px,6vw,80px);align-items:start}
+.story .cols p{color:#3F3D37}
+.story .cols p+p{margin-top:1.1em}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(36px,5vw,64px)}
+.gal figure{border-radius:12px;overflow:hidden;aspect-ratio:3/3.4;margin:0}
+.gal figure:nth-child(2){aspect-ratio:3/4.1}
+.gal img{width:100%;height:100%;object-fit:cover;filter:grayscale(1);transition:filter .6s ease,transform .6s ease}
+.gal figure:hover img{filter:grayscale(0);transform:scale(1.03)}
+.gal figcaption{font-size:12px;color:var(--muted);padding:8px 2px 0}
+@media(max-width:760px){.story .cols,.gal{grid-template-columns:1fr}.gal figure:nth-child(2){aspect-ratio:3/3.4}}
 
-/* numbers strip */
-.facts{border-block:2px solid var(--walnut-deep)}
-.facts .wrap{display:flex;flex-wrap:wrap}
-.facts .cell{flex:1 1 200px;padding:26px 28px;border-right:1px solid var(--line)}
-.facts .cell:last-child{border-right:0}
-.facts b{display:block;font-family:'Anton';font-size:40px;font-weight:400;letter-spacing:.01em}
-.facts small{color:var(--muted);font-size:13.5px;letter-spacing:.03em}
+/* services rows */
+.rows{border-top:1px solid var(--ink)}
+.row-item{position:relative;display:flex;align-items:baseline;gap:20px;padding:clamp(20px,3vw,34px) 0;border-bottom:1px solid var(--ink);text-decoration:none;cursor:default}
+.row-item .name{font-family:'Clash Display';font-weight:600;font-size:clamp(30px,5vw,64px);letter-spacing:-.02em;transition:color .25s,transform .35s cubic-bezier(.16,.84,.28,1)}
+.row-item .note{margin-left:auto;font-size:14px;color:var(--muted);white-space:nowrap;padding-right:8px}
+.row-item::after{content:"→";font-family:'Clash Display';font-size:clamp(22px,3vw,36px);opacity:0;transform:translateX(-14px);transition:opacity .25s,transform .35s cubic-bezier(.16,.84,.28,1)}
+.row-item:hover .name{color:var(--blue);transform:translateX(10px)}
+.row-item:hover::after{opacity:1;transform:none}
+.floating{position:fixed;z-index:40;width:230px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;pointer-events:none;opacity:0;transform:scale(.9) rotate(-3deg);transition:opacity .25s,transform .35s cubic-bezier(.16,.84,.28,1);filter:grayscale(1)}
+.floating.on{opacity:1;transform:scale(1) rotate(-3deg)}
+.floating img{width:100%;height:100%;object-fit:cover}
+@media(hover:none){.floating{display:none}}
 
 /* reviews */
-.reviews .cards{margin-top:48px;display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
-.review{border:1px solid var(--line);border-radius:14px;padding:30px 28px;background:#fff;display:flex;flex-direction:column;gap:16px}
-.review:nth-child(1){grid-column:span 5}
-.review:nth-child(2){grid-column:span 7}
-.review:nth-child(3){grid-column:span 7}
-.review:nth-child(4){grid-column:span 5}
-.review blockquote{font-size:17.5px;line-height:1.6}
-.review blockquote::before{content:"“";font-family:'Anton';font-size:52px;line-height:0;color:var(--red);vertical-align:-18px;margin-right:4px}
-.review .who{margin-top:auto;display:flex;align-items:center;gap:12px}
-.review .who .ini{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--walnut);color:#F7F0E6;font-family:'Anton';font-size:16px;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
-.review .who b{font-size:14.5px;display:block}
-.review .who small{color:var(--muted);font-size:12.5px}
-.review .stars{color:var(--red);letter-spacing:2px;font-size:14px}
-@media(max-width:900px){.review{grid-column:1/-1!important}}
-.reviews .source{margin-top:26px;font-size:13.5px;color:var(--muted)}
-.reviews .source a{color:var(--navy)}
+.reviews{background:var(--ink);color:var(--paper)}
+.reviews .label{color:#9C9991}
+.reviews .label b{color:#8FA0FF}
+.reviews .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,4vw,64px);margin-top:clamp(36px,5vw,64px)}
+.review{border-top:1px solid rgba(244,243,239,.25);padding-top:22px}
+.review blockquote{font-family:'Clash Display';font-weight:500;font-size:clamp(20px,2.1vw,28px);line-height:1.25;letter-spacing:-.01em}
+.review blockquote::before{content:"“";color:#8FA0FF;margin-right:2px}
+.review .who{margin-top:18px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:#B9B6AE}
+.review .who b{color:var(--paper);font-weight:700}
+.reviews .stats{display:flex;gap:clamp(20px,4vw,56px);flex-wrap:wrap;margin-top:clamp(40px,6vw,72px)}
+.reviews .stats div b{font-family:'Clash Display';font-weight:600;font-size:clamp(40px,5vw,72px);display:block;letter-spacing:-.02em}
+.reviews .stats div small{color:#9C9991;font-size:13px}
+.reviews .src{margin-top:34px;font-size:13px;color:#9C9991}
+.reviews .src a{color:#8FA0FF}
+@media(max-width:820px){.reviews .grid{grid-template-columns:1fr}}
 
-/* services + hours */
-.menus{background:var(--walnut-deep);color:#F3EBE0}
-.menus .kicker{color:#E8A79E}
-.menus h2{color:#F7F0E6}
-.menus .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);margin-top:48px;align-items:start}
-.menu li{display:flex;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid rgba(243,235,224,.16);font-size:18px}
-.menu li:last-child{border-bottom:0}
-.menu li b{font-weight:600}
-.menu li .fill{flex:1;border-bottom:1px dotted rgba(243,235,224,.35);transform:translateY(-4px)}
-.menu li .note{color:#C9B6A6;font-size:14px;white-space:nowrap}
-.menus .wall{margin-top:22px;font-size:14.5px;color:#C9B6A6;max-width:30em}
-.hours{background:rgba(251,248,242,.06);border:1px solid rgba(243,235,224,.2);border-radius:14px;padding:30px 28px}
-.hours h3{font-family:'Anton';text-transform:uppercase;font-size:22px;letter-spacing:.03em;margin-bottom:16px}
-.hours table{width:100%;border-collapse:collapse;font-size:15.5px}
-.hours td{padding:9px 0;border-bottom:1px solid rgba(243,235,224,.12)}
-.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums}
-.hours tr.today td{color:#FFD9A8;font-weight:700}
-.hours tr.closed-today td:first-child{color:#C9B6A6}
-.hours .pill{margin-top:18px;border-color:rgba(243,235,224,.25);background:transparent;color:#F3EBE0}
-.hours .pill .dot{background:#7CDFA0}
-.hours .pill.closed .dot{background:#F08A84}
-@media(max-width:900px){.menus .grid{grid-template-columns:1fr}}
-
-/* map */
-.map iframe{display:block;width:100%;height:460px;border:0}
-.map .bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 26px;padding:22px 0;border-bottom:1px solid var(--line)}
-.map .bar .addr{font-weight:600;font-size:16.5px}
-.map .bar .right{margin-left:auto;display:flex;gap:12px;flex-wrap:wrap}
+/* hours + map */
+.visit .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.hours table{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
+.hours td{padding:12px 0;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right;font-variant-numeric:tabular-nums;color:#3F3D37}
+.hours tr.today td{color:var(--blue);font-weight:700}
+.mapframe{border:1px solid var(--ink);border-radius:16px;overflow:hidden}
+.mapframe iframe{display:block;width:100%;height:480px;border:0;filter:grayscale(1) contrast(1.05)}
+.visit .addr{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;margin-top:26px}
+.visit .addr .btn{font-size:14px;padding:11px 20px}
+@media(max-width:900px){.visit .grid{grid-template-columns:1fr}}
 
 /* footer */
-footer{padding:56px 0 40px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-start}
-footer .big{font-family:'Anton';font-size:clamp(28px,4vw,44px);text-transform:uppercase;line-height:1.05;max-width:9em}
-footer .big a{text-decoration:none;color:var(--red);transition:color .2s}
-footer .big a:hover{color:var(--walnut-deep)}
-footer .meta{margin-left:auto;text-align:right;font-size:13.5px;color:var(--muted);max-width:26em}
-footer .meta a{color:var(--navy)}
+footer{border-top:1px solid var(--ink);padding:clamp(48px,7vw,90px) 0 36px}
+footer .big{font-family:'Clash Display';font-weight:600;font-size:clamp(44px,8vw,120px);letter-spacing:-.03em;line-height:.95}
+footer .big a{color:var(--blue);text-decoration:none;transition:opacity .2s}
+footer .big a:hover{opacity:.75}
+footer .meta{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(36px,5vw,60px);padding-top:22px;border-top:1px solid var(--line);font-size:12.5px;color:var(--muted)}
+footer .meta a{color:var(--muted)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.16,.84,.28,1)}
+.rv.in{opacity:1;transform:none}
 </style>
 </head>
 <body>
 
-<div class="pole" aria-hidden="true"></div>
-
 <header class="top">
   <div class="wrap">
-    <div class="wordmark">David<span>&rsquo;</span>s Barbershop</div>
+    <div class="wordmark">David<i>&rsquo;</i>s Barbershop</div>
     <nav aria-label="Main">
       <a href="#shop">The shop</a>
-      <a href="#reviews">Reviews</a>
       <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
       <a href="#visit">Visit</a>
     </nav>
     <a class="call" href="tel:+17186433930">(718) 643-3930</a>
@@ -188,96 +177,107 @@ footer .meta a{color:var(--navy)}
 <main>
   <section class="hero">
     <div class="wrap">
-      <div>
-        <span class="pill" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">Checking hours…</span></span>
-        <h1 id="headline"><span class="row">Cuts for the</span><span class="row">whole block</span></h1>
-        <p class="sub">Dads bring their kids here. The kids grow up and bring their own kids. The soccer match stays on, the price stays fair, and the walk-in is always welcome.</p>
-        <div class="actions">
-          <a class="btn red" href="tel:+17186433930">Call the shop</a>
-          <a class="btn ghost" href="#visit">Get directions</a>
-        </div>
-      </div>
-      <figure class="figure">
-        <span class="pin">194 Court St · Cobble Hill</span>
-        <img src="img/storefront.jpg" alt="David's Barbershop storefront on Court Street: white glass front, red neon BARBER SHOP sign, striped barber pole and a sidewalk sign" fetchpriority="high">
-        <figcaption>Court Street, Cobble Hill</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="story" id="shop">
-    <div class="wrap">
-      <div class="kicker">The shop</div>
-      <h2>Some customers have had<br>the same barber for 20 years</h2>
-      <div class="grid">
+      <span class="pill" id="status"><span class="dot"></span><span id="status-text">Checking hours…</span></span>
+      <h1 class="display" id="headline">
+        <span class="line" data-line>Cuts for the</span>
+        <span class="line" data-line>whole block<span style="color:var(--blue)">.</span></span>
+      </h1>
+      <div class="row">
         <div>
-          <p>David's is a one-room shop on the ground floor of a brownstone block, with cherry-wood cabinets, a wall TV that is usually showing soccer, and a printed menu taped to the mirror. Nobody here is trying to be a "brand." They are trying to give you the exact cut you asked for, the same way they gave it to you last month.</p>
-          <p>Most chairs take walk-ins all day. The shop is known for two things above all: patient hands with kids, and barbers who remember your cut without being told.</p>
+          <p class="sub">Dads bring their kids here. The kids grow up and bring their own kids. The soccer match stays on, the price stays fair, and the walk-in is always welcome.</p>
+          <div class="actions">
+            <a class="btn solid" href="tel:+17186433930">Call the shop</a>
+            <a class="btn line" href="#visit">Get directions</a>
+          </div>
         </div>
-        <div class="stack">
-          <img src="img/barbers-working.jpg" alt="Inside the shop: blue barber capes, the wall TV playing a soccer match" loading="lazy">
-          <img src="img/child.jpg" alt="A young boy sitting up in the barber chair after his haircut" loading="lazy">
-        </div>
+        <figure class="figure">
+          <span class="pin">194 Court St · Cobble Hill</span>
+          <img src="img/storefront.jpg" alt="David's Barbershop storefront on Court Street: white glass front, red neon BARBER SHOP sign, striped barber pole" fetchpriority="high">
+          <figcaption>Court Street, Cobble Hill</figcaption>
+        </figure>
+      </div>
+    </div>
+    <div class="ticker" aria-hidden="true"><div class="track">
+      <span>Walk-ins first</span><span>4.9★ · 462 reviews</span><span>Soccer stays on</span><span>First haircut to grandfather cut</span><span>Closed Saturdays</span><span>Walk-ins first</span><span>4.9★ · 462 reviews</span><span>Soccer stays on</span><span>First haircut to grandfather cut</span><span>Closed Saturdays</span>
+    </div></div>
+  </section>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="label">The <b>shop</b></div>
+        <h2 class="display">Twenty-year customers are the norm, not the story</h2>
+      </div>
+      <p class="quote rv">Nobody here is trying to be a brand. They are trying to give you <em>the exact cut you asked for</em>, the same way they gave it to you last month.</p>
+      <div class="cols rv">
+        <p>David's is a one-room shop on the ground floor of a brownstone block: cherry-wood cabinets, a wall TV that is usually showing soccer, a printed menu taped to the mirror. Most chairs take walk-ins all day.</p>
+        <p>The shop is known for two things above all: patient hands with kids, and barbers who remember your cut without being told. Some customers have had the same barber for over 20 years.</p>
+      </div>
+      <div class="gal">
+        <figure class="rv"><img src="img/barbers-working.jpg" alt="Inside the shop: blue barber capes, the wall TV playing a soccer match" loading="lazy"><figcaption>The wall TV, mid-match</figcaption></figure>
+        <figure class="rv"><img src="img/cutting.jpg" alt="A barber cutting a client's hair beside the window and the barber pole" loading="lazy"><figcaption>At the window chair</figcaption></figure>
+        <figure class="rv"><img src="img/child.jpg" alt="A young boy sitting up in the barber chair after his haircut" loading="lazy"><figcaption>Kids' chair</figcaption></figure>
       </div>
     </div>
   </section>
 
-  <div class="facts">
+  <section id="services" class="services">
     <div class="wrap">
-      <div class="cell"><b>4.9★</b><small>462 Google reviews</small></div>
-      <div class="cell"><b>20+ yrs</b><small>customers like these stay</small></div>
-      <div class="cell"><b>7 days</b><small>Saturday is the day off</small></div>
-      <div class="cell"><b>8 AM</b><small>doors open, weekdays and Sunday</small></div>
-    </div>
-  </div>
-
-  <section class="reviews" id="reviews">
-    <div class="wrap">
-      <div class="kicker">Google reviews</div>
-      <h2>What the regulars say</h2>
-      <div class="cards">
-        <article class="review">
-          <div class="stars" aria-label="5 stars">★★★★★</div>
-          <blockquote>I&rsquo;ve been going to David&rsquo;s barber shop for over 15 years. My dad, brother, sister, and grandmother have as well.</blockquote>
-          <div class="who"><span class="ini" aria-hidden="true">TS</span><div><b>Thomas Straut-Collard</b><small>Dec 2026 · whole family comes here</small></div></div>
-        </article>
-        <article class="review">
-          <div class="stars" aria-label="5 stars">★★★★★</div>
-          <blockquote>David and crew have been cutting my hair for over 20 years and I always know I&rsquo;ll walk out looking good. Also, I brought my kids here when they were younger for their haircuts.</blockquote>
-          <div class="who"><span class="ini" aria-hidden="true">WT</span><div><b>Win T.</b><small>Dec 2026</small></div></div>
-        </article>
-        <article class="review">
-          <div class="stars" aria-label="5 stars">★★★★★</div>
-          <blockquote>Haircut is spot on every time, the guys are great and always remember you and your preferred cut. I come with my 4-year-old son and we sit side-by-side.</blockquote>
-          <div class="who"><span class="ini" aria-hidden="true">R</span><div><b>RBDS</b><small>Dec 2026</small></div></div>
-        </article>
-        <article class="review">
-          <div class="stars" aria-label="5 stars">★★★★★</div>
-          <blockquote>I&rsquo;ve been going to David&rsquo;s for over 20 years, as long as I&rsquo;ve lived in the neighborhood. The staff are the friendliest anywhere and I wouldn&rsquo;t even consider going anywhere else.</blockquote>
-          <div class="who"><span class="ini" aria-hidden="true">MV</span><div><b>Michael Vourlias</b><small>Oct 2026</small></div></div>
-        </article>
+      <div class="head rv">
+        <div class="label">The <b>menu</b></div>
+        <h2 class="display">Exact prices live on the shop wall</h2>
       </div>
-      <p class="source">Quoted from <a href="https://www.google.com/maps/search/?api=1&amp;query=David%27s+Barbershop%2C+194+Court+St%2C+Brooklyn%2C+NY+11201&amp;query_place_id=ChIJserUHVBawokRNmbzQJMMES0" rel="noopener">David's Barbershop on Google Maps</a>, 4.9 stars across 462 reviews.</p>
+      <div class="rows rv">
+        <div class="row-item" data-img="img/cutting.jpg"><span class="name">Men's cut</span><span class="note">walk-ins first</span></div>
+        <div class="row-item" data-img="img/child.jpg"><span class="name">Kids' cut</span><span class="note">their specialty</span></div>
+        <div class="row-item" data-img="img/shave.jpg"><span class="name">Straight-razor shave</span><span class="note">a 20-year habit for some</span></div>
+        <div class="row-item" data-img="img/cutting.jpg"><span class="name">Beard trim</span><span class="note"></span></div>
+        <div class="row-item" data-img="img/barbers-working.jpg"><span class="name">Women's cut</span><span class="note">walk-ins first</span></div>
+      </div>
+      <p class="rv" style="margin-top:26px;color:var(--muted);font-size:15px;max-width:34em">Prices are posted inside the shop and have stayed neighborhood-fair. Ask when you walk in, or call ahead.</p>
     </div>
   </section>
 
-  <section class="menus" id="services">
+  <section id="reviews" class="reviews">
     <div class="wrap">
+      <div class="label rv">Google <b>reviews</b></div>
+      <h2 class="display rv" style="margin-top:16px">What the regulars say</h2>
       <div class="grid">
-        <div>
-          <div class="kicker">Services</div>
-          <h2>The menu lives<br>on the shop wall</h2>
-          <ul class="menu" style="list-style:none">
-            <li><b>Men's cut</b><span class="fill"></span><span class="note">walk-ins first</span></li>
-            <li><b>Kids' cut</b><span class="fill"></span><span class="note">their specialty</span></li>
-            <li><b>Women's cut</b><span class="fill"></span><span class="note">walk-ins first</span></li>
-            <li><b>Beard trim</b><span class="fill"></span><span class="note"></span></li>
-            <li><b>Straight-razor shave</b><span class="fill"></span><span class="note">a 20-year habit for some</span></li>
-          </ul>
-          <p class="wall">Exact prices are posted on the wall inside the shop, and they have stayed neighborhood-fair. Ask when you walk in, or call ahead.</p>
-        </div>
-        <div class="hours">
-          <h3>Hours</h3>
+        <article class="review rv">
+          <blockquote>I've been going to David's for over 20 years, as long as I've lived in the neighborhood. The staff are the friendliest anywhere and I wouldn't even consider going anywhere else.&rdquo;</blockquote>
+          <div class="who"><span><b>Michael Vourlias</b> · Oct 2026 · ★★★★★</span></div>
+        </article>
+        <article class="review rv">
+          <blockquote>Haircut is spot on every time, the guys are great and always remember you and your preferred cut. I come with my 4-year-old son and we sit side-by-side.&rdquo;</blockquote>
+          <div class="who"><span><b>RBDS</b> · Dec 2026 · ★★★★★</span></div>
+        </article>
+        <article class="review rv">
+          <blockquote>I've been going to David's barber shop for over 15 years. My dad, brother, sister, and grandmother have as well.&rdquo;</blockquote>
+          <div class="who"><span><b>Thomas Straut-Collard</b> · Dec 2026 · ★★★★★</span></div>
+        </article>
+        <article class="review rv">
+          <blockquote>David and crew have been cutting my hair for over 20 years and I always know I'll walk out looking good. Also, I brought my kids here when they were younger.&rdquo;</blockquote>
+          <div class="who"><span><b>Win T.</b> · Dec 2026 · ★★★★★</span></div>
+        </article>
+      </div>
+      <div class="stats rv">
+        <div><b>4.9</b><small>Google rating</small></div>
+        <div><b>462</b><small>reviews</small></div>
+        <div><b>20+</b><small>years some customers stay</small></div>
+      </div>
+      <p class="src rv">Quoted from <a href="https://www.google.com/maps/search/?api=1&amp;query=David%27s+Barbershop%2C+194+Court+St%2C+Brooklyn%2C+NY+11201&amp;query_place_id=ChIJserUHVBawokRNmbzQJMMES0" rel="noopener">David's Barbershop on Google Maps</a>.</p>
+    </div>
+  </section>
+
+  <section id="visit" class="visit">
+    <div class="wrap">
+      <div class="head rv">
+        <div class="label">Visit</div>
+        <h2 class="display">Come through the red door</h2>
+      </div>
+      <div class="grid">
+        <div class="hours rv">
+          <div class="label">Hours</div>
           <table id="hours-table"><tbody>
             <tr data-day="1"><td>Monday</td><td>8 AM – 7 PM</td></tr>
             <tr data-day="2"><td>Tuesday</td><td>8 AM – 7 PM</td></tr>
@@ -287,35 +287,33 @@ footer .meta a{color:var(--navy)}
             <tr data-day="6"><td>Saturday</td><td>Closed</td></tr>
             <tr data-day="0"><td>Sunday</td><td>8 AM – 7 PM</td></tr>
           </tbody></table>
-          <span class="pill" id="status2"><span class="dot"></span><span id="status2-text"></span></span>
+          <span class="pill" id="status2" style="margin-top:20px"><span class="dot"></span><span id="status2-text"></span></span>
+          <div class="addr">
+            <span style="font-weight:700">194 Court St, Brooklyn, NY 11201</span>
+            <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=David%27s+Barbershop%2C+194+Court+St%2C+Brooklyn%2C+NY+11201&amp;query_place_id=ChIJserUHVBawokRNmbzQJMMES0" rel="noopener">Open in Google Maps</a>
+          </div>
+        </div>
+        <div class="mapframe rv">
+          <iframe title="Map showing David's Barbershop at 194 Court Street, Brooklyn" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=David%27s+Barbershop,+194+Court+St,+Brooklyn,+NY+11201&amp;output=embed"></iframe>
         </div>
       </div>
     </div>
-  </section>
-
-  <section class="map" id="visit">
-    <div class="wrap bar">
-      <div class="addr">194 Court St, Brooklyn, NY 11201 · (718) 643-3930</div>
-      <div class="right">
-        <a class="btn ghost" href="https://www.google.com/maps/search/?api=1&amp;query=David%27s+Barbershop%2C+194+Court+St%2C+Brooklyn%2C+NY+11201&amp;query_place_id=ChIJserUHVBawokRNmbzQJMMES0" rel="noopener">Open in Google Maps</a>
-      </div>
-    </div>
-    <iframe title="Map showing David's Barbershop at 194 Court Street, Brooklyn" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-      src="https://www.google.com/maps?q=David%27s+Barbershop,+194+Court+St,+Brooklyn,+NY+11201&amp;output=embed"></iframe>
   </section>
 </main>
 
 <footer>
   <div class="wrap">
-    <div class="big">First haircut to<br>grandfather cut.<br><a href="tel:+17186433930">Call (718) 643-3930</a></div>
+    <div class="big">First haircut to<br>grandfather cut.<br><a href="tel:+17186433930">Call the shop.</a></div>
     <div class="meta">
-      David's Barbershop · 194 Court St, Brooklyn, NY 11201<br>
-      Closed Saturdays · Walk-ins first<br>
-      Photographs: Google Maps contributors to David's Barbershop<br>
-      <span style="opacity:.7">Sample site drafted by Fo for stewiefeh Studios — not the shop's own website</span>
+      <span>David's Barbershop · 194 Court St, Brooklyn, NY 11201</span>
+      <span>(718) 643-3930 · Closed Saturdays · Walk-ins first</span>
+      <span>Photographs: Google Maps contributors to David's Barbershop</span>
+      <span>Sample site drafted by Fo for stewiefeh Studios — not the shop's own website</span>
     </div>
   </div>
 </footer>
+
+<div class="floating" id="floating" aria-hidden="true"><img src="img/cutting.jpg" alt=""></div>
 
 <script>
 (function(){
@@ -323,10 +321,8 @@ footer .meta a{color:var(--navy)}
   var names=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   function fmt(h){var ap=h<12?"AM":"PM";var hh=h%12||12;return hh+" "+ap}
   function state(){
-    var now=new Date();
-    var et=new Date(now.toLocaleString("en-US",{timeZone:"America/New_York"}));
-    var d=et.getDay(),h=et.getHours()+et.getMinutes()/60;
-    var t=HOURS[d];
+    var et=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}));
+    var d=et.getDay(),h=et.getHours()+et.getMinutes()/60,t=HOURS[d];
     if(t&&h>=t[0]&&h<t[1]){return{open:true,text:"Open now · until "+fmt(t[1])}}
     for(var i=1;i<=7;i++){
       var nd=(d+i)%7,nt=HOURS[nd];
@@ -346,27 +342,38 @@ footer .meta a{color:var(--navy)}
     if(tr){tr.classList.add("today");if(!HOURS[day])tr.classList.add("closed-today")}
   }
   paint();setInterval(paint,60000);
-
-  var lines=document.querySelectorAll("#headline .l i");
 })();
 </script>
 <script>
 (function(){
-  // staggered headline reveal, one orchestrated moment
-  var h=document.getElementById("headline");
-  var html=h.innerHTML,parts=html.split(/(<br\s*\/?>)/i),out="",idx=0;
-  parts.forEach(function(p){
-    if(/^<br/i.test(p)){out+=p;return}
-    out+=p.split(/(<[^>]+>)/).map(function(tok){
-      if(!tok||tok[0]==="<")return tok;
-      if(!tok.trim())return tok;
-      return tok.split(/(\s+)/).map(function(w){
-        if(!w.trim())return w;
-        return '<span class="l"><i style="animation-delay:'+(0.05*idx++)+'s">'+w+'</i></span>';
-      }).join("");
-    }).join("");
+  // one orchestrated hero reveal
+  var lines=document.querySelectorAll("#headline .line");
+  lines.forEach(function(line,i){
+    line.innerHTML='<i style="animation-delay:'+(0.08+i*0.12)+'s">'+line.innerHTML+'</i>';
   });
-  h.innerHTML=out;
+  // scroll reveals, once
+  if("IntersectionObserver" in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}});
+    },{threshold:.15});
+    document.querySelectorAll(".rv").forEach(function(el){io.observe(el)});
+  }else{
+    document.querySelectorAll(".rv").forEach(function(el){el.classList.add("in")});
+  }
+  // service rows: floating photo preview
+  var fl=document.getElementById("floating"),fimg=fl.querySelector("img");
+  var rows=document.querySelectorAll(".row-item");
+  rows.forEach(function(row){
+    row.addEventListener("mouseenter",function(){
+      fimg.src=row.getAttribute("data-img");
+      fl.classList.add("on");
+    });
+    row.addEventListener("mouseleave",function(){fl.classList.remove("on")});
+  });
+  document.addEventListener("mousemove",function(e){
+    fl.style.left=(e.clientX+28)+"px";
+    fl.style.top=(e.clientY-140)+"px";
+  });
 })();
 </script>
 </body>
