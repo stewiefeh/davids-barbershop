@@ -351,7 +351,6 @@ footer .fmeta a{color:#8a877e}
         <div class="row-item" data-img="img/child.jpg"><span class="name">Kids' cut</span><span class="note">their specialty</span></div>
         <div class="row-item" data-img="img/shave.jpg"><span class="name">Straight-razor shave</span><span class="note">a 20-year habit for some</span></div>
         <div class="row-item" data-img="img/cutting.jpg"><span class="name">Beard trim</span><span class="note"></span></div>
-        <div class="row-item" data-img="img/womens.jpg"><span class="name">Women's cut</span><span class="note">walk-ins first</span></div>
       </div>
       <p class="rv" style="margin-top:26px;color:var(--muted);font-size:15px;max-width:34em">Prices are posted inside the shop and have stayed neighborhood-fair. Ask when you walk in, or call ahead.</p>
     </div>
@@ -434,7 +433,7 @@ footer .fmeta a{color:#8a877e}
     <div class="fmeta">
       <span>David's Barbershop · 194 Court St, Brooklyn, NY 11201</span>
       <span>Open 8 to 7 weekdays and Sunday, till 6 Friday, closed Saturdays</span>
-      <span>Photos: Google Maps contributors; women's cut preview is a licensed stock stand-in</span>
+      <span>Photos: Google Maps contributors</span>
       <span>Sample site drafted by Fo for stewiefeh Studios — not the shop's own website</span>
     </div>
   </div>
@@ -457,21 +456,21 @@ footer .fmeta a{color:#8a877e}
   var pctEl=document.getElementById("pct"),bar=document.getElementById("pctbar");
   var pageLoaded=false;
   window.addEventListener("load",function(){pageLoaded=true});
-  var t0=null,DUR=1100;
+  var t0=null,DUR=1600;
   function tick(ts){
     if(!t0)t0=ts;
-    var p=Math.min(.92,(ts-t0)/DUR*.92);
-    var target=pageLoaded?100:Math.round(p*100);
+    var el=ts-t0;
+    var target=(pageLoaded&&el>=DUR)?100:Math.min(94,Math.round(Math.min(1,el/DUR)*100));
     pctEl.textContent=target;bar.style.width=target+"%";
     if(target<100){requestAnimationFrame(tick)}
-    else{setTimeout(exit,150)}
+    else{setTimeout(exit,250)}
   }
   function exit(){
     if(!hasGSAP){finish();return}
     var slats=loader.querySelectorAll(".slat");
     gsap.timeline({onComplete:finish})
       .to(loader.querySelector(".core"),{opacity:0,duration:.25})
-      .to(slats,{yPercent:-101,duration:.85,ease:"power4.inOut",stagger:.055},"-=.05");
+      .to(slats,{yPercent:function(i){return -(i+1)*100},duration:1,ease:"power4.inOut",stagger:.06},"-=.05");
   }
   function finish(){
     loader.classList.add("gone");
