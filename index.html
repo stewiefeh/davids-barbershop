@@ -94,8 +94,8 @@ html.js #loader{display:block}
 /* hero */
 .hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 0}
 .hero h1{font-size:clamp(58px,10.5vw,168px);margin:26px 0 0}
-.hero h1 .line{display:block;overflow:hidden}
-.hero h1 .line i{display:inline-block;font-style:normal;transform:translateY(108%);transition:transform 1s cubic-bezier(.16,.84,.28,1)}
+.hero h1 .line{display:block;overflow:hidden;padding-bottom:.16em;margin-bottom:-.16em}
+.hero h1 .line i{display:inline-block;font-style:normal;transform:translateY(122%);transition:transform 1s cubic-bezier(.16,.84,.28,1)}
 html.ready .hero h1 .line i{transform:none}
 .hero h1 .line:nth-child(2) i{transition-delay:.09s}
 .hero .row{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(20px,4vw,60px);margin-top:clamp(30px,4vw,54px)}
@@ -206,23 +206,21 @@ section{padding:clamp(70px,9vw,140px) 0}
 .visit .addr .btn{font-size:14px;padding:11px 20px}
 @media(max-width:900px){.visit .grid{grid-template-columns:1fr}}
 
-/* footer: the shop at closing time */
-footer{background:var(--ink);color:var(--paper);position:relative;overflow:hidden}
-.fticker{border-bottom:1px solid rgba(244,243,239,.18);overflow:hidden;padding:13px 0}
-.fticker .track{display:flex;white-space:nowrap;animation:slide 38s linear infinite reverse;width:max-content}
-.fticker span{font-family:'Clash Display';font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;padding:0 26px;display:flex;align-items:center;gap:26px;color:#B9B6AE}
-.fticker span::after{content:"";width:7px;height:7px;border-radius:50%;background:var(--blue);display:inline-block}
-.fwrap{position:relative;z-index:2;padding:clamp(60px,9vw,120px) 0 40px}
-footer .bigline{font-size:clamp(52px,9.5vw,150px);line-height:.98;letter-spacing:-.015em}
-footer .bigline .row{display:block;overflow:hidden}
-footer .bigline .row i{display:inline-block;font-style:italic}
-footer .ftphone{display:inline-block;margin-top:clamp(20px,3vw,36px);font-family:'Clash Display';font-weight:600;font-size:clamp(34px,6vw,96px);letter-spacing:-.02em;color:var(--blue);text-decoration:none;transition:color .25s,transform .3s cubic-bezier(.16,.84,.28,1)}
-footer .ftphone:hover{color:var(--paper);transform:translateX(10px)}
-footer .fmeta{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:clamp(44px,6vw,80px);padding-top:22px;border-top:1px solid rgba(244,243,239,.18);font-size:12.5px;color:#8a877e;position:relative;z-index:2}
-footer .fmeta a{color:#8a877e}
-.fpole{position:absolute;right:clamp(-20px,2vw,60px);bottom:-40px;width:clamp(60px,8vw,120px);height:clamp(180px,26vw,340px);border-radius:99px;overflow:hidden;opacity:.5;z-index:1}
-.fpole i{position:absolute;left:-40%;right:-40%;top:-200%;bottom:-200%;background:repeating-linear-gradient(-45deg,var(--red) 0 34px,var(--paper) 34px 68px,var(--blue) 68px 102px,var(--paper) 102px 136px);animation:poleroll 5s linear infinite}
-@media(max-width:700px){.fpole{display:none}}
+/* footer: the sign in the shop window */
+footer{background:var(--ink);color:var(--paper);position:relative;padding:clamp(48px,7vw,100px) 0 30px;overflow:hidden}
+.fcard{background:#FCFBF6;color:var(--ink);border-radius:30px;padding:clamp(30px,5vw,68px);display:grid;grid-template-columns:1.3fr .85fr;gap:clamp(26px,4vw,60px);position:relative;overflow:hidden;box-shadow:0 24px 70px rgba(0,0,0,.45)}
+.fcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:12px;background:repeating-linear-gradient(-45deg,var(--red) 0 12px,var(--paper) 12px 24px,var(--blue) 24px 36px,var(--paper) 36px 48px)}
+.fmain{padding-left:clamp(16px,2vw,28px)}
+.fline{font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:clamp(40px,5.6vw,84px);line-height:1.08;letter-spacing:-.01em;color:var(--ink)}
+.fnote{margin-top:20px;color:#4a4842;font-size:15.5px;max-width:34em}
+.fchips{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}
+.fchips .pill{background:#fff;border-color:var(--line)}
+.fcta{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:16px;border-left:1.5px solid var(--line);padding-left:clamp(26px,4vw,60px)}
+.ftphone{font-family:'Clash Display';font-weight:600;font-size:clamp(34px,4.2vw,62px);color:var(--blue);text-decoration:none;letter-spacing:-.02em;line-height:1;transition:transform .3s cubic-bezier(.16,.84,.28,1)}
+.ftphone:hover{transform:translateX(8px)}
+.fcta .btn{font-size:14.5px;padding:12px 22px}
+.fbase{display:flex;flex-wrap:wrap;gap:10px 36px;margin-top:24px;padding:0 8px;font-size:12.5px;color:#8a877e}
+@media(max-width:860px){.fcard{grid-template-columns:1fr}.fcta{border-left:0;border-top:1.5px solid var(--line);padding-left:0;padding-top:26px}}
 
 /* reveals */
 .js .rv{opacity:0;transform:translateY(30px);transition:opacity .75s ease,transform .75s cubic-bezier(.16,.84,.28,1);will-change:transform}
@@ -427,21 +425,28 @@ footer .fmeta a{color:#8a877e}
 </main>
 
 <footer id="end">
-  <div class="fticker" aria-hidden="true"><div class="track">
-    <span>Walk-ins first</span><span>Closed Saturdays</span><span>Est. Cobble Hill</span><span>Kids welcome</span><span>Soccer on the TV</span><span>(718) 643-3930</span><span>Walk-ins first</span><span>Closed Saturdays</span><span>Est. Cobble Hill</span><span>Kids welcome</span><span>Soccer on the TV</span><span>(718) 643-3930</span>
-  </div></div>
-  <div class="fpole" aria-hidden="true"><i></i></div>
-  <div class="fwrap wrap">
-    <div class="bigline serif" id="ftline">
-      <span class="row"><i>See you on</i></span>
-      <span class="row"><i>Court Street.</i></span>
+  <div class="wrap">
+    <div class="fcard rv">
+      <div class="fmain">
+        <span class="label">Before you <b>go</b></span>
+        <div class="fline">Walk in, call ahead, or come watch the match.</div>
+        <p class="fnote">194 Court St, between Warren and Baltic. Open 8 to 7 weekdays and Sunday, till 6 on Friday, closed Saturdays.</p>
+        <div class="fchips">
+          <span class="pill" id="status3"><span class="dot"></span><span id="status3-text"></span></span>
+          <span class="pill">Walk-ins first</span>
+        </div>
+      </div>
+      <div class="fcta">
+        <span class="label">The shop line</span>
+        <a class="ftphone" href="tel:+17186433930">(718) 643-3930</a>
+        <a class="btn solid" href="tel:+17186433930">Call the shop</a>
+        <a class="btn line" href="https://www.google.com/maps/search/?api=1&amp;query=David%27s+Barbershop%2C+194+Court+St%2C+Brooklyn%2C+NY+11201&amp;query_place_id=ChIJserUHVBawokRNmbzQJMMES0" rel="noopener">Get directions</a>
+      </div>
     </div>
-    <a class="ftphone" href="tel:+17186433930">(718) 643-3930</a>
-    <div class="fmeta">
-      <span>David's Barbershop · 194 Court St, Brooklyn, NY 11201</span>
-      <span>Open 8 to 7 weekdays and Sunday, till 6 Friday, closed Saturdays</span>
+    <div class="fbase">
+      <span>David's Barbershop</span>
       <span>Photos: Google Maps contributors</span>
-      <span>Sample site drafted by Fo for stewiefeh Studios — not the shop's own website</span>
+      <span>Sample site drafted by Fo for stewiefeh Studios (not the shop's own website)</span>
     </div>
   </div>
 </footer>
@@ -462,7 +467,7 @@ footer .fmeta a{color:#8a877e}
   var loader=document.getElementById("loader");
   var pctEl=document.getElementById("pct"),bar=document.getElementById("pctbar");
   var pageLoaded=false;
-  window.addEventListener("load",function(){pageLoaded=true});
+  window.addEventListener("load",function(){pageLoaded=true;if(window.ScrollTrigger)ScrollTrigger.refresh()});
   var t0=null,DUR=1600;
   function tick(ts){
     if(!t0)t0=ts;
@@ -537,23 +542,34 @@ footer .fmeta a{color:#8a877e}
   /* ---------- gsap motion ---------- */
   function initMotion(){
     if(!hasGSAP)return;
-    if(window.SplitType){
+    if(window.SplitType&&"IntersectionObserver" in window){
+      var heads=[];
       document.querySelectorAll(".shead h2").forEach(function(h){
-        if(h.closest(".rv")&&!h.closest(".rv").classList.contains("in")){}
         var split=new SplitType(h,{types:"words"});
         split.words.forEach(function(w){
           var wrap=document.createElement("span");wrap.className="word";
           w.parentNode.insertBefore(wrap,w);wrap.appendChild(w);
           var inner=document.createElement("i");while(w.firstChild)inner.appendChild(w.firstChild);wrap.appendChild(inner);
         });
+        heads.push(h);
       });
-      document.querySelectorAll(".shead .word i").forEach(function(inner){inner.style.transform="translateY(110%)"});
-      gsap.set(".shead .word i",{yPercent:110});
-      ScrollTrigger.batch(".shead .word i",{
-        start:"top 96%",
-        onEnter:function(els){gsap.to(els,{yPercent:0,duration:.7,ease:"power3.out",stagger:.035,overwrite:true})},
-        once:true
-      });
+      gsap.set(".shead .word i",{yPercent:112});
+      var wio=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          if(!e.isIntersecting)return;
+          wio.unobserve(e.target);
+          gsap.to(e.target.querySelectorAll(".word i"),{yPercent:0,duration:.65,ease:"power3.out",stagger:.03,overwrite:true});
+        });
+      },{rootMargin:"0px 0px 150px 0px",threshold:0});
+      heads.forEach(function(h){wio.observe(h)});
+      setTimeout(function(){
+        document.querySelectorAll(".shead h2").forEach(function(h){
+          var r=h.getBoundingClientRect();
+          if(r.top<window.innerHeight&&r.bottom>0){
+            gsap.to(h.querySelectorAll(".word i"),{yPercent:0,duration:.5,ease:"power2.out",overwrite:true});
+          }
+        });
+      },5000);
     }
     /* scrub parallax */
     gsap.utils.toArray(".story .frames img").forEach(function(img){
@@ -567,13 +583,6 @@ footer .fmeta a{color:#8a877e}
     if(heroImg){
       gsap.fromTo(heroImg,{yPercent:0},{yPercent:10,ease:"none",
         scrollTrigger:{trigger:".hero",start:"top top",end:"bottom top",scrub:true}});
-    }
-    /* footer line rise */
-    var rows=document.querySelectorAll("#ftline .row i");
-    if(rows.length){
-      gsap.set(rows,{yPercent:105});
-      ScrollTrigger.create({trigger:"#end",start:"top 90%",once:true,
-        onEnter:function(){gsap.to(rows,{yPercent:0,duration:1,ease:"power4.out",stagger:.12})}});
     }
   }
 
@@ -650,7 +659,7 @@ footer .fmeta a{color:#8a877e}
   }
   function paint(){
     var s=state();
-    [["status","status-text"],["status2","status2-text"]].forEach(function(pair){
+    [["status","status-text"],["status2","status2-text"],["status3","status3-text"]].forEach(function(pair){
       var pill=document.getElementById(pair[0]),txt=document.getElementById(pair[1]);
       if(!pill)return;pill.classList.toggle("closed",!s.open);txt.textContent=s.text;
     });
