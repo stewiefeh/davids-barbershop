@@ -11,6 +11,7 @@
 {"@type":"OpeningHoursSpecification","dayOfWeek":["Friday"],"opens":"08:00","closes":"18:00"},
 {"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday"],"opens":"00:00","closes":"00:00"}]}
 </script>
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="%233E1E15"/><rect x="14" y="4" width="4" height="24" fill="url(%23p)"/><defs><linearGradient id="p" x1="0" y1="0" x2="0" y2="32"><stop offset="0" stop-color="%23C43A34"/><stop offset=".33" stop-color="%23C43A34"/><stop offset=".33" stop-color="%23FBF8F2"/><stop offset=".66" stop-color="%23FBF8F2"/><stop offset=".66" stop-color="%232B4E9B"/></linearGradient></defs></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
@@ -66,7 +67,9 @@ img{display:block;max-width:100%}
 /* ---------- hero ---------- */
 .hero{padding:clamp(48px,8vw,110px) 0 clamp(40px,6vw,84px)}
 .hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:end}
-.hero h1{font-size:clamp(52px,8.2vw,118px);margin:22px 0 26px}
+.hero h1{font-size:clamp(46px,6vw,92px);margin:22px 0 26px}
+.hero h1 .row{display:block;white-space:nowrap}
+@media(max-width:560px){.hero h1 .row{white-space:normal}}
 .hero h1 .l{display:inline-block;overflow:hidden;vertical-align:bottom}
 .hero h1 .l i{display:inline-block;font-style:normal;transform:translateY(110%);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes rise{to{transform:none}}
@@ -96,6 +99,7 @@ h2{font-size:clamp(34px,4.6vw,62px);margin-bottom:18px}
 .story .stack{display:grid;grid-template-columns:1.25fr 1fr;gap:16px}
 .story .stack img{border-radius:12px;width:100%;height:100%;object-fit:cover;aspect-ratio:3/3.6}
 .story .stack img:first-child{aspect-ratio:3/7.5;grid-row:span 2}
+.story .stack img:nth-child(2){align-self:end}
 .story p+p{margin-top:1em}
 @media(max-width:900px){.story .grid{grid-template-columns:1fr}}
 
@@ -117,7 +121,7 @@ h2{font-size:clamp(34px,4.6vw,62px);margin-bottom:18px}
 .review blockquote{font-size:17.5px;line-height:1.6}
 .review blockquote::before{content:"“";font-family:'Anton';font-size:52px;line-height:0;color:var(--red);vertical-align:-18px;margin-right:4px}
 .review .who{margin-top:auto;display:flex;align-items:center;gap:12px}
-.review .who img{width:40px;height:40px;border-radius:50%;object-fit:cover}
+.review .who .ini{flex:0 0 40px;width:40px;height:40px;border-radius:50%;background:var(--walnut);color:#F7F0E6;font-family:'Anton';font-size:16px;display:flex;align-items:center;justify-content:center;letter-spacing:.02em}
 .review .who b{font-size:14.5px;display:block}
 .review .who small{color:var(--muted);font-size:12.5px}
 .review .stars{color:var(--red);letter-spacing:2px;font-size:14px}
@@ -186,7 +190,7 @@ footer .meta a{color:var(--navy)}
     <div class="wrap">
       <div>
         <span class="pill" id="status" aria-live="polite"><span class="dot"></span><span id="status-text">Checking hours…</span></span>
-        <h1 id="headline">Cuts for the<br>whole block</h1>
+        <h1 id="headline"><span class="row">Cuts for the</span><span class="row">whole block</span></h1>
         <p class="sub">Dads bring their kids here. The kids grow up and bring their own kids. The soccer match stays on, the price stays fair, and the walk-in is always welcome.</p>
         <div class="actions">
           <a class="btn red" href="tel:+17186433930">Call the shop</a>
@@ -235,22 +239,22 @@ footer .meta a{color:var(--navy)}
         <article class="review">
           <div class="stars" aria-label="5 stars">★★★★★</div>
           <blockquote>I&rsquo;ve been going to David&rsquo;s barber shop for over 15 years. My dad, brother, sister, and grandmother have as well.</blockquote>
-          <div class="who"><img src="https://lh3.googleusercontent.com/a-/ALV-UjWy79eBCCWgHEN5TpI2rd1T_AzLX6ToE2dhpoinVStpdblvpYMqEA=s128-c0x00000000-cc-rp-mo-ba2" alt="" loading="lazy"><div><b>Thomas Straut-Collard</b><small>Dec 2026 · whole family comes here</small></div></div>
+          <div class="who"><span class="ini" aria-hidden="true">TS</span><div><b>Thomas Straut-Collard</b><small>Dec 2026 · whole family comes here</small></div></div>
         </article>
         <article class="review">
           <div class="stars" aria-label="5 stars">★★★★★</div>
           <blockquote>David and crew have been cutting my hair for over 20 years and I always know I&rsquo;ll walk out looking good. Also, I brought my kids here when they were younger for their haircuts.</blockquote>
-          <div class="who"><img src="https://lh3.googleusercontent.com/a-/ALV-UjUiaj3BpuKOY4h0wsFq_o0lGJ9YVqeaANbiqIX4uByEfhzwXYc=s128-c0x00000000-cc-rp-mo" alt="" loading="lazy"><div><b>Win T.</b><small>Dec 2026</small></div></div>
+          <div class="who"><span class="ini" aria-hidden="true">WT</span><div><b>Win T.</b><small>Dec 2026</small></div></div>
         </article>
         <article class="review">
           <div class="stars" aria-label="5 stars">★★★★★</div>
           <blockquote>Haircut is spot on every time, the guys are great and always remember you and your preferred cut. I come with my 4-year-old son and we sit side-by-side.</blockquote>
-          <div class="who"><img src="https://lh3.googleusercontent.com/a/ACg8ocIQGqtvFqXPoiM2FPOK1Glz_bxp6WImO_UMFGB1siVUtNJJww=s128-c0x00000000-cc-rp-mo" alt="" loading="lazy"><div><b>RBDS</b><small>Dec 2026</small></div></div>
+          <div class="who"><span class="ini" aria-hidden="true">R</span><div><b>RBDS</b><small>Dec 2026</small></div></div>
         </article>
         <article class="review">
           <div class="stars" aria-label="5 stars">★★★★★</div>
           <blockquote>I&rsquo;ve been going to David&rsquo;s for over 20 years, as long as I&rsquo;ve lived in the neighborhood. The staff are the friendliest anywhere and I wouldn&rsquo;t even consider going anywhere else.</blockquote>
-          <div class="who"><img src="https://lh3.googleusercontent.com/a/ACg8ocJtrU_7WkJWEi0wC6FyGSBGFTQYQfWTkMZOYKD7XyTGPeZa2Q=s128-c0x00000000-cc-rp-mo" alt="" loading="lazy"><div><b>Michael Vourlias</b><small>Oct 2026</small></div></div>
+          <div class="who"><span class="ini" aria-hidden="true">MV</span><div><b>Michael Vourlias</b><small>Oct 2026</small></div></div>
         </article>
       </div>
       <p class="source">Quoted from <a href="https://www.google.com/maps/search/?api=1&amp;query=David%27s+Barbershop%2C+194+Court+St%2C+Brooklyn%2C+NY+11201&amp;query_place_id=ChIJserUHVBawokRNmbzQJMMES0" rel="noopener">David's Barbershop on Google Maps</a>, 4.9 stars across 462 reviews.</p>
@@ -336,8 +340,8 @@ footer .meta a{color:var(--navy)}
       var pill=document.getElementById(pair[0]),txt=document.getElementById(pair[1]);
       if(!pill)return;pill.classList.toggle("closed",!s.open);txt.textContent=s.text;
     });
-    var d=new Date().toLocaleString("en-US",{timeZone:"America/New_York",weekday:"numeric"})?new Date().toLocaleString("en-US",{timeZone:"America/New_York"}):null;
-    var et=new Date(d);var day=et.getDay();
+    var et=new Date(new Date().toLocaleString("en-US",{timeZone:"America/New_York"}));
+    var day=et.getDay();
     var tr=document.querySelector('#hours-table tr[data-day="'+day+'"]');
     if(tr){tr.classList.add("today");if(!HOURS[day])tr.classList.add("closed-today")}
   }
